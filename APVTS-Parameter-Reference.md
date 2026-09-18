@@ -1,0 +1,117 @@
+# APVTS Parameter Reference
+
+The BRAUN AS 42 implements **38 automatable parameters** managed via JUCE's `AudioProcessorValueTreeState` (APVTS). Every parameter is exposed to host DAWs (Ableton Live, Logic Pro, Cockos Reaper, FL Studio, Bitwig, Cubase) for sample-accurate automation, MIDI controller mapping, and preset state serialization.
+
+---
+
+## Parameter Inventory Summary
+
+| Section | Parameter Count | Core Functionality |
+| :--- | :--- | :--- |
+| **Felt Piano** | 6 | Physical hammer impact, spruce soundboard resonance, una corda damping, sympathetic bloom |
+| **Drone 1 (Tonic)** | 11 | Continuous oscillator pitch, West-Coast wavefolding, 24dB ladder filter, sub-Hertz beating, detuning, LFO, sub-bass mode |
+| **Drone 2 (Harmony)** | 10 | Companion oscillator pitch, wavefolding, ladder filter, beating, detuning, LFO, waveforms |
+| **Tape Delay** | 5 | Cross-coupled polyrhythmic delay times, normalized feedback, mix, pink noise wow/flutter, tone |
+| **Shimmer Reverb** | 5 | 8-line FDN tank mix, RT60 decay time, air damping, +12st pitch shift shimmer amount, infinite freeze latch |
+| **Master** | 1 | Transparent master output gain driving soft-knee peak limiter |
+| **Total** | **38** | **Complete APVTS Automatable Parameter Set** |
+
+---
+
+## 1. Felt Piano (6 Parameters)
+
+The felt piano engine physically models Harold Budd's signature soft pedal acoustic piano from first acoustic principles.
+
+| Parameter ID | Display Name | Value Range | Default | Skew / Step | Units | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `felt_volume` | Felt Piano Volume | 0.00 – 1.00 | 0.80 | 0.01 | Linear | Output gain of felt piano voice engine |
+| `felt_decay` | Felt Piano Decay | 0.20 – 3.50 | 1.00 | 0.01 | Seconds | Natural string decay time and dynamic release scale |
+| `felt_tone` | Felt Piano Tone | 0.00 – 1.00 | 0.62 | 0.01 | Linear | 24dB una corda lowpass filter cutoff ceiling |
+| `felt_hammer` | Felt Piano Hammer | 0.00 – 1.00 | 0.45 | 0.01 | Linear | Velocity-scaled physical hammer transient impact burst level |
+| `felt_space` | Felt Sympathetic Resonance | 0.00 – 1.00 | 0.45 | 0.01 | Linear | 512-sample soundboard circulation & open-string coupling depth |
+| `felt_waveform` | Felt Piano Waveform | 0 – 4 | 0 | 1 (Int) | Index | Core acoustic oscillator mode (0: Felt, 1: Sine, 2: Saw, 3: Sqr, 4: Warm) |
+
+---
+
+## 2. Drone 1 (11 Parameters)
+
+Drone 1 serves as the tonic foundation oscillator with stabilized sub-bass mode and West-Coast wavefolding.
+
+| Parameter ID | Display Name | Value Range | Default | Skew / Step | Units | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `drone1_volume` | Drone 1 Volume | 0.00 – 1.00 | 0.55 | 0.01 | Linear | Output gain of tonic microtonal drone bed |
+| `drone1_pitch` | Drone 1 Pitch | 20.0 – 400.0 | 65.41 | 0.10 | Hz | Base fundamental frequency (default: C2) |
+| `drone1_fold` | Drone 1 Wavefold | 0.0 – 100.0 | 45.0 | 0.10 | % | West-Coast polynomial / transcendental folding saturation drive |
+| `drone1_cutoff` | Drone 1 Cutoff | 50.0 – 8000.0 | 650.0 | Skew 0.35 | Hz | 4-pole 24 dB/octave resonant lowpass ladder filter cutoff |
+| `drone1_resonance` | Drone 1 Resonance | 0.5 – 10.0 | 3.5 | 0.10 | Linear | Ladder filter resonant peak / self-oscillation intensity |
+| `drone1_beat` | Drone 1 Beating | 0.00 – 5.00 | 0.35 | 0.01 | Hz | Continuous sub-Hertz acoustic beating frequency offset |
+| `drone1_detune` | Drone 1 Detune | -35.0 – +35.0 | +2.5 | 0.10 | Cents | Fine microtonal detune offset between Osc A and Osc B |
+| `drone1_lfo` | Drone 1 LFO | 0.02 – 1.50 | 0.12 | 0.01 | Hz | Slow breathing filter and wavefold modulation rate |
+| `drone1_waveA` | Drone 1 Wave A | 0 – 6 | 2 | 1 (Int) | Index | Primary oscillator waveform (0: Sine, 1: Tri, 2: Saw, 3: Sqr, 4: Pulse, 5: Warm, 6: Sub) |
+| `drone1_waveB` | Drone 1 Wave B | 0 – 6 | 6 | 1 (Int) | Index | Secondary detuned oscillator waveform |
+| `drone1_isSubBass` | Drone 1 Sub Bass | 0.0 – 1.0 | 0.0 | 1.0 (Bool) | Toggle | Stabilized sub-bass mode with 15 Hz HPF, monofication & +4.6 dB trim |
+
+---
+
+## 3. Drone 2 (10 Parameters)
+
+Drone 2 serves as the harmonic companion oscillator tuned relative to Drone 1.
+
+| Parameter ID | Display Name | Value Range | Default | Skew / Step | Units | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `drone2_volume` | Drone 2 Volume | 0.00 – 1.00 | 0.55 | 0.01 | Linear | Output gain of harmonic microtonal drone bed |
+| `drone2_pitch` | Drone 2 Pitch | 20.0 – 400.0 | 98.00 | 0.10 | Hz | Companion frequency (default: G2, Perfect 5th above C2) |
+| `drone2_fold` | Drone 2 Wavefold | 0.0 – 100.0 | 45.0 | 0.10 | % | West-Coast polynomial / transcendental folding saturation drive |
+| `drone2_cutoff` | Drone 2 Cutoff | 50.0 – 8000.0 | 850.0 | Skew 0.35 | Hz | 4-pole 24 dB/octave resonant lowpass ladder filter cutoff |
+| `drone2_resonance` | Drone 2 Resonance | 0.5 – 10.0 | 3.5 | 0.10 | Linear | Ladder filter resonant peak / self-oscillation intensity |
+| `drone2_beat` | Drone 2 Beating | 0.00 – 5.00 | 0.65 | 0.01 | Hz | Continuous sub-Hertz acoustic beating frequency offset |
+| `drone2_detune` | Drone 2 Detune | -35.0 – +35.0 | -3.2 | 0.10 | Cents | Fine microtonal detune offset between Osc A and Osc B |
+| `drone2_lfo` | Drone 2 LFO | 0.02 – 1.50 | 0.12 | 0.01 | Hz | Slow breathing filter and wavefold modulation rate |
+| `drone2_waveA` | Drone 2 Wave A | 0 – 6 | 3 | 1 (Int) | Index | Primary oscillator waveform (0: Sine, 1: Tri, 2: Saw, 3: Sqr, 4: Pulse, 5: Warm, 6: Sub) |
+| `drone2_waveB` | Drone 2 Wave B | 0 – 6 | 5 | 1 (Int) | Index | Secondary detuned oscillator waveform |
+
+---
+
+## 4. Polyrhythmic Tape Delay (5 Parameters)
+
+Cross-coupled delay lines in a 3:2 stereo ratio with analog tape saturation and Butterworth tone filtering.
+
+| Parameter ID | Display Name | Value Range | Default | Skew / Step | Units | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `tape_time` | Tape Delay Time | 0.10 – 1.50 | 0.46 | 0.001 | Seconds | Master delay time with continuous slew rate smoothing |
+| `tape_feedback` | Tape Delay Feedback | 0.00 – 0.90 | 0.55 | 0.01 | Linear | Normalized cross-coupled regeneration with saturation compensation |
+| `tape_mix` | Tape Delay Mix | 0.00 – 1.00 | 0.40 | 0.01 | Linear | Wet/dry balance of polyrhythmic delay return bus |
+| `tape_wow` | Tape Delay Wow | 0.00 – 1.00 | 0.45 | 0.01 | Linear | Pink noise-modulated tape speed flutter and mechanical wow depth |
+| `tape_tone` | Tape Delay Tone | 1000.0 – 10000.0 | 3600.0 | 1.0 | Hz | Butterworth head-loss high-cut filter frequency in delay loop |
+
+---
+
+## 5. Celestial Shimmer Reverb (5 Parameters)
+
+High-diffusion 8-line Feedback Delay Network (FDN) with real-time +12st pitch shifting and infinite freeze recirculation.
+
+| Parameter ID | Display Name | Value Range | Default | Skew / Step | Units | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `shimmer_mix` | Shimmer Reverb Mix | 0.00 – 1.00 | 0.45 | 0.01 | Linear | Wet/dry balance of reverberation tank |
+| `shimmer_decay` | Shimmer Reverb Decay | 0.5 – 20.0 | 8.5 | 0.10 | Seconds | Reverberation decay time across 8 FDN delay lines ($RT_{60}$) |
+| `shimmer_damping` | Shimmer Reverb Damping | 0.00 – 1.00 | 0.60 | 0.01 | Linear | Real-time air absorption and one-pole high-frequency decay shelf |
+| `shimmer_amount` | Shimmer Reverb Amount | 0.00 – 1.00 | 0.45 | 0.01 | Linear | Send level into +12st octave pitch shifter feedback loop |
+| `shimmer_freeze` | Shimmer Reverb Freeze | False / True | False | 1.0 (Bool) | Toggle | Infinite recirculation latch with sub-bass highpass & energy limiting |
+
+---
+
+## 6. Master Section (1 Parameter)
+
+Transparent master volume driving a soft-knee 0 dBFS peak limiter.
+
+| Parameter ID | Display Name | Value Range | Default | Skew / Step | Units | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `master_volume` | Master Volume | 0.00 – 1.00 | 0.80 | 0.01 | Linear | Global output level feeding transparent soft-knee master limiter |
+
+---
+
+## DAW Automation & Context Menu Parity
+
+- **Parameter Normalization:** In VST3 and AU formats, hosts receive normalized float values in $[0.0, 1.0]$. The plugin translates these internally using JUCE's `NormalisableRange` formulas with calibrated logarithmic skews for filter frequencies (skew = 0.35).
+- **Host Context Menu (`showNativeMenu`):** Right-clicking any rotary knob opens the native host DAW context menu in Reaper, Ableton Live, FL Studio, and Cubase, allowing instantaneous parameter lane arming, MIDI controller binding, and LFO modulation.
+- **Serialization:** All 38 parameters serialize losslessly into DAW project files via APVTS XML state chunks and export to user-readable `BRAUN_AS42_PATCH` JSON files.
