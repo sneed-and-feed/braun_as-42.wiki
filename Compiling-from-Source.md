@@ -1,6 +1,6 @@
 # Compiling from Source (Multi-Platform Build Guide)
 
-The BRAUN AS 42 builds cleanly from source using **CMake 3.22+** across Windows, macOS, and Linux.
+The BRAUN AS 42 (v1.5.0) builds cleanly from source using **CMake 3.22+** across Windows, macOS, and Linux.
 
 ---
 
@@ -9,8 +9,8 @@ The BRAUN AS 42 builds cleanly from source using **CMake 3.22+** across Windows,
 ### Windows 10 / 11 (64-bit)
 - **Visual Studio 2022** (Community, Professional, or Enterprise) with the *"Desktop development with C++"* workload.
 - **CMake 3.22+** (included with Visual Studio or standalone).
-- **Git**.
-- *(Automatic)*: The Microsoft WebView2 Windows Implementation Library (WIL) and NuGet packages are downloaded and extracted automatically during CMake configuration.
+- **Git** & **Node.js 20+** (for running the JavaScript verification suites).
+- *(Automatic)*: JUCE 8.0.6 and the Microsoft WebView2 NuGet SDK (`1.0.2849.39`) are fetched and extracted automatically during CMake configuration.
 
 ### macOS (Apple Silicon M1–M4 & Intel Universal)
 - **Xcode 14+** and Command Line Tools (`xcode-select --install`).
@@ -18,23 +18,24 @@ The BRAUN AS 42 builds cleanly from source using **CMake 3.22+** across Windows,
 - Builds universal binaries (`arm64` and `x86_64`) targeting macOS 10.15+.
 
 ### Linux (Ubuntu, Debian, Fedora, Arch)
-Install the required system development headers:
+By default on Linux, `AS42_USE_WEBVIEW` is `OFF` so the native JUCE Dieter Rams vector GUI compiles without WebKitGTK dependencies:
 ```bash
-# Ubuntu / Debian / Pop!_OS
 sudo apt-get update && sudo apt-get install -y \
     build-essential \
     cmake \
     git \
-    libwebkit2gtk-4.1-dev \
-    libcurl4-openssl-dev \
+    pkg-config \
     libasound2-dev \
     libjack-jackd2-dev \
-    libgl1-mesa-dev \
+    libfreetype6-dev \
     libx11-dev \
-    libxrandr-dev \
     libxinerama-dev \
-    libxcursor-dev
+    libxrandr-dev \
+    libxcursor-dev \
+    libxcomposite-dev \
+    libgl1-mesa-dev
 ```
+*(Optional: install `libwebkit2gtk-4.1-dev` and `libcurl4-openssl-dev` if passing `-DAS42_USE_WEBVIEW=ON`).*
 
 ---
 
@@ -43,100 +44,76 @@ sudo apt-get update && sudo apt-get install -y \
 ### macOS (Universal AUv2, VST3, Standalone)
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
-cmake --build build --config Release -j
+cmake --build build --config Release --parallel
 ```
 *Artifacts produced:*
-- `build/plugin/BRAUN_AS42_artefacts/Release/AU/BRAUN_AS42.component`
-- `build/plugin/BRAUN_AS42_artefacts/Release/VST3/BRAUN_AS42.vst3`
-- `build/plugin/BRAUN_AS42_artefacts/Release/Standalone/BRAUN_AS42.app`
+- `build/BRAUN_AS42_artefacts/Release/AU/BRAUN_AS42.component`
+- `build/BRAUN_AS42_artefacts/Release/VST3/BRAUN_AS42.vst3`
+- `build/BRAUN_AS42_artefacts/Release/Standalone/BRAUN_AS42.app`
 
 ### Windows (VST3 & Standalone Executable)
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release -j
+cmake --build build --config Release --parallel
 ```
 *Artifacts produced:*
-- `build/plugin/BRAUN_AS42_artefacts/Release/VST3/BRAUN_AS42.vst3`
-- `build/plugin/BRAUN_AS42_artefacts/Release/Standalone/BRAUN_AS42.exe`
+- `build/BRAUN_AS42_artefacts/Release/VST3/BRAUN_AS42.vst3`
+- `build/BRAUN_AS42_artefacts/Release/Standalone/BRAUN_AS42.exe`
 
 ### Linux (VST3 & Standalone Binary)
 ```bash
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release -j
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DAS42_USE_WEBVIEW=OFF
+cmake --build build --config Release --parallel
 ```
 *Artifacts produced:*
-- `build/plugin/BRAUN_AS42_artefacts/Release/VST3/BRAUN_AS42.vst3`
-- `build/plugin/BRAUN_AS42_artefacts/Release/Standalone/BRAUN_AS42`
+- `build/BRAUN_AS42_artefacts/Release/VST3/BRAUN_AS42.vst3`
+- `build/BRAUN_AS42_artefacts/Release/Standalone/BRAUN_AS42`
 
 ---
 
 ## 3. Build Configuration Flags
 
-- **`AS42_BUILD_TESTS`** (`ON` by default): Builds the automated C++ test executables (`dsp_tests`, `challenger_stress_tests`, `adversarial_challenge_suite`). Set to `OFF` for fast distribution packaging (`-DAS42_BUILD_TESTS=OFF`).
+- **`AS42_BUILD_TESTS`** (`ON` by default): Builds all 4 automated C++ test executables (`dsp_tests`, `challenger_stress_tests`, `adversarial_challenge_suite`, `plugin_lifecycle_tests`). Set to `OFF` for minimal distribution builds (`-DAS42_BUILD_TESTS=OFF`).
+- **`AS42_USE_WEBVIEW`** (`ON` on Windows/macOS, `OFF` on Linux by default): Enables the embedded WebView2 / WKWebView hybrid UI alongside the Native JUCE GUI.
 - **Compiler Optimization Flags:**
-  - **MSVC (Windows):** `/O2 /fp:precise /arch:AVX2` for optimized SIMD vector execution and deterministic floating-point precision.
+  - **MSVC (Windows):** `/utf-8 /W4 /O2 /fp:precise /arch:AVX2` for optimized SIMD vector execution and deterministic IEEE-754 floating-point precision.
   - **Clang / GCC (macOS & Linux):** `-O3 -Wall -Wextra` with strict IEEE-754 floating-point safety.
 
 ---
 
-## 4. Comprehensive Verification Suite (529 Tests Passed)
+## 4. Comprehensive Verification Suite (589 Core Tests + 64 Probes)
 
-The AS 42 maintains a comprehensive two-tier verification suite covering the real-time C++ DSP engine and the client-side Web Audio synthesis architecture.
+The AS 42 maintains a two-tier verification suite covering the client-side Web Audio synthesis architecture, embedded asset integrity, and the real-time C++20 DSP & JUCE `AudioProcessor` lifecycle.
 
-### Tier 1: Master Verification Suite (529 Tests)
-Run the master verification runner to validate all 529 automated assertions across Web Audio, MIDI parsing, and DSP mathematical invariants:
+### Tier 1: JavaScript Master Verification Runner (580 Assertions)
+Run the master verification runner:
 
-```bash
-# Run the master verification suite (All 529 tests)
-npm run verify:all
-```
-*or via Node directly:*
 ```bash
 node tests/verify.mjs
 ```
 
 #### Test Suite Breakdown:
 1. **Verification Checklist (`test/verify-checklist.mjs`):**
-   - 16 core DSP specification criteria (zero NaN/Inf, denormals, sample rate adaptability 44.1k–192k, 0 heap allocations, memory leak audit).
+   - 16 core DSP specification criteria (11 modal scales, waveshaper bounds, feedback loop normalization, 4 factory presets, dynamic release scaling).
 2. **Web Assets & APVTS Roundtrip (`test/web-assets-and-mime-stress.mjs`):**
-   - 48 tests verifying SHA-256 asset integrity, embedded web resources, and bidirectional 38-parameter serialization roundtrips.
-3. **Core DSP & Web Audio Test Suite (`npm test`):**
-   - 465 tests across 98 test suites running on Node.js's native test runner.
-   - Includes `sub-bass-freeze-safeguard.test.js` validating 75 Hz sub-bass roll-off, soft limiting ($\le 0.88$), clickless unfreeze slew (<200 ms), and emergency panic flush.
+   - 48 tests verifying SHA-256 asset integrity inside `build/web_assets.zip`, MIME type resolution, and echo-free bidirectional APVTS parameter roundtrips.
+3. **Core DSP, UI & Web MIDI Test Suite (`npm test`):**
+   - **516 tests across 111 test suites** running on Node.js's native test runner, including `standalone-startup-drone-guard.test.js` and `sub-bass-freeze-safeguard.test.js` validating 75 Hz sub-bass roll-off, soft limiting bounded by $\le 0.88$, clickless unfreeze slew (< 200 ms), and emergency panic flush.
 
-*Expected Output:*
-```text
-================================================================
-  BRAUN AS-42 · MASTER VERIFICATION RUNNER (ALL 529 TESTS)      
-================================================================
-
->>> [1/3] Running Verification Checklist (16 tests)...
-✔ [1/3] Verification Checklist passed (16/16)
-
->>> [2/3] Running Web Assets & APVTS Roundtrip Suite (48 tests)...
-✔ [2/3] Web Assets & APVTS Roundtrip passed (48/48)
-
->>> [3/3] Running Core DSP & Web Audio Test Suite (465 tests)...
-✔ [3/3] Core DSP & Web Audio Test Suite passed (465/465)
-
-================================================================
-  ALL 529 OF 529 TESTS PASSED CLEANLY (100% PASS)
-================================================================
-```
-
-### Tier 2: Native C++ DSP CTest Suite (65 Assertions)
-Execute the compiled C++ test executables via CTest:
+### Tier 2: Native C++20 DSP & Lifecycle CTest Suite (73 Assertions across 4 Suites)
+Execute all compiled C++ test executables via CTest:
 
 ```bash
 ctest --test-dir build -C Release --output-on-failure
 ```
 
 *Test Target Summary:*
-- **`dsp_tests` (44 unit tests):** Validates biquad state preservation across zero-crossings, voice stealing pitch locks, Hermite limiter bounds, tape saturation feedback stability, voice allocation, note-off gating with mid-release retriggering, oscilloscope visualizer ring buffer bounds, and Test 44 verifying 4-second continuous freeze sustain (>0.05 RMS) and clean decay to silence (<0.001 within 200 ms).
-- **`challenger_stress_tests` (10 stress tests):** Verifies block sizes from 32 to 2048 samples, multiple sample rates (44.1 kHz to 192.0 kHz), rapid sweeps across all 38 parameters, polyphonic voice stealing race conditions, and **0 heap allocations (0 bytes allocated)** during real-time `processBlock()`.
-- **`adversarial_challenge_suite` (11 challenge tests):** Confirms zero NaNs, Infinities, or denormals under pathological input signals, DC offset bounded below 0.00025, and continuous voice stealing fades.
+- **`dsp_tests` (48 unit tests):** Validates biquad zero-crossing continuity, multi-steal pitch locks, 15 ms anti-click drone ON/OFF gating, Hermite limiter bounds, tape saturation feedback stability, 24-voice allocation, MIDI pitch tracking, soft compressor dynamics, freeze recirculation, and 192 kHz / 384 kHz dynamic FDN stability.
+- **`challenger_stress_tests` (10 stress tests):** Verifies block sizes from 32 to 2048 samples, multiple sample rates (44.1 kHz to 192.0 kHz), rapid parameter sweeps, polyphonic voice stealing race conditions, and **0 heap allocations (0 bytes allocated)** during real-time `processBlock()`.
+- **`adversarial_challenge_suite` (11 challenge tests):** Confirms zero NaNs, Infinities, or denormals under pathological input signals, DC offset bounded below `0.00025`, and continuous voice stealing fades.
+- **`plugin_lifecycle_tests` (4 integration tests):** Validates `wrapperType_Standalone` cold-boot drone/freeze/power disarm vs `wrapperType_VST3` DAW session recall, 96 kHz / 4096-sample lifecycle re-entry, 0-sample MIDI Note-Off blocks, dynamic `getTailLengthSeconds()`, and `WebResourceManager` path-traversal rejection.
 
 *Expected Result:*
 ```text
-100% tests passed, 0 tests failed out of 3
+100% tests passed, 0 tests failed out of 4
 ```

@@ -4,10 +4,10 @@ Whether performing live in a web browser, recording in a host DAW (Logic Pro, Ab
 
 ---
 
-## 1. Powering On
+## 1. Powering On & Silent Cold-Boot Protection
 
 > [!NOTE]
-> The instrument initializes in **Standby** mode (`power = false`) by default to protect studio monitors and prevent startup thumps. Click the orange **POWER** rocker switch in the top-right toolbar or press **`P`** to awaken the audio engine.
+> Both the Web Audio app and the desktop Standalone application (`BRAUN_AS42.exe` / `BRAUN_AS42.app`) initialize in **Standby** mode (`power = false`, Drone 1 OFF, Drone 2 OFF, Shimmer Freeze OFF) on every cold launch—even if drones or freeze were left active when closing a previous Standalone session—to protect studio monitors and prevent unexpected startup sound. Click the orange **POWER** rocker switch in the top-right toolbar or play any musical note to awaken the audio engine.
 
 ---
 
@@ -16,30 +16,30 @@ Whether performing live in a web browser, recording in a host DAW (Logic Pro, Ab
 ### Computer Keyboard Layout
 
 ```text
-[1] [2] [3] [4] [5] [6] [7] [8] [9] [0] [-] [=]  --> 12 Harold Budd Chord Clusters
-  [Q] [W] [E] [R] [T] [Y] [U] [I] [O] [P]        --> Controls & Navigation (P = Power)
+[1] [2] [3] [4] [5] [6] [7] [8] [9] [0] [-] [=]  --> 12 Curated Ambient Chord Clusters
+  [Q] [W] [E] [R] [T] [Y] [U] [I] [O] [P]        --> Controls & Navigation
     [A] [S] [D] [F] [G] [H] [J] [K] [L] [;] [']  --> 11 Modal Scale Chimes (Octaves 3-5)
       [Z] [X] [C] [V]                            --> Deep Bass Chimes (Octaves 1-2)
 ```
 
-- **`A` through `'`**: Triggers the 11 single-row harmonic chime keys. Each key is dynamically quantized to the active modal scale (e.g., *Harold Budd Felt Pentatonic*, *Lydian Ambient*, *Dorian Mystic*). Zero discordant or out-of-key notes are possible.
-- **`Z`, `X`, `C`, `V`**: Low-register sub-bass chimes for grounded chord roots.
-- **`1` through `=`**: Instantly voices 12 curated harmonic chord clusters:
-  1. `PAVILION SUS`: Open suspended 1 - 5 - 9 - 10 voicing.
-  2. `PLATEAUX MAJ9`: Intimate felt piano major 9th spread.
-  3. `DEEP DRONE FIFTH`: Broad spatial fifths and octaves.
-  4. `ETHEREAL 11TH`: Brian Eno celestial shimmer voicing (1 - 5 - 7 - 9 - 11 - 15ma).
-  5. `BLADE RUNNER`: Resonant analog brass swell.
-  6. `TEARS IN RAIN`: Melancholic modal suspension.
-  7. `LYDIAN CASCADE`: Sparkling #11 cluster.
-  8. `MINIMALIST 6TH`: Contemplative post-minimalist spacing.
-  9. `SHADOW VOICING`: Dark modal root and minor ninth.
-  10. `DORIAN HORIZON`: Modal meditation.
-  11. `OCTAVE CHIME`: Pure crystalline harmonic reinforcement.
-  12. `CELESTIAL TENTH`: Wide compound interval with singing overtone.
+- **`A` through `'`**: Triggers the 11 single-row harmonic chime keys. Each key is dynamically quantized to the active modal scale (e.g., *Budd Felt Pentatonic*, *Lydian Ambient*, *Dorian Mystic*, *Avalon / Spirited Modal*). Zero discordant or out-of-key notes are possible.
+- **`Z`, `X`, `C`, `V`**: Low-register bass chimes for grounded chord roots.
+- **`1` through `=`**: Instantly voices the 12 curated harmonic chord clusters (`js/generative/scales.js`):
+  1. `PAVILION SUSPENDED` (`1`): Harold Budd signature open suspension (`1 - 5 - 9 - 10`).
+  2. `PLATEAUX MAJOR 9` (`2`): Warm lush major 9th felt piano voicing.
+  3. `DEEP DRONE FIFTH` (`3`): Massive open fifths and octaves for microtonal drones.
+  4. `ETHEREAL 11TH` (`4`): Brian Eno celestial shimmer voicing (`1 - 5 - 7 - 9 - 11 - 15ma`).
+  5. `LYDIAN CASCADE` (`5`): Sparkling `#11` bloom voicing.
+  6. `SOLAR BEATING DRONE` (`6`): Microtonally detuned acoustic beating cluster.
+  7. `AVALON MAJ9` (`7`): Harold Budd luminous open Maj9 (`1 - 5 - 7 - 9 - 10`).
+  8. `SUMMER'S DAY` (`8`): Joe Hisaishi nostalgic open 9th voicing (`1 - 5 - 9 - 10 - 12`).
+  9. `SPIRITED SUS` (`9`): Hisaishi / Budd suspended floating cluster (`1 - 5 - 8va - 9 - 11`).
+  10. `NOSTALGIA 11TH` (`0`): Lush bittersweet minor 11th (`1 - 5 - b7 - 9 - b10 - 11`).
+  11. `BLADE RUNNER` (`-`): Vangelis CS-80 brass cluster (`1 - 5 - b7 - 9 - 11 - b13`).
+  12. `TEARS IN RAIN` (`=`): Vangelis poignant resolution (`1 - 5 - 7 - 9 - #11 - 13`).
 
 ### Mouse & Touch Glissando
-- Click and sweep your mouse or finger horizontally across the ivory chime strip for an expressive harp or bell glissando.
+- Click and sweep your mouse or finger horizontally across the ivory chime strip for an expressive harp or bell glissando across 24 polyphonic voices.
 - Keys feature velocity sensitivity and sustain hold until released.
 
 ---
@@ -56,14 +56,14 @@ The rotary `STRUM` hardware switch in the Chords deck shapes polyphonic voice ar
 
 ## 4. Twin Microtonal Drones & Quick-Snap Tuning
 
-The twin continuous drone oscillators provide an organic analog foundation:
+The twin continuous drone oscillators provide an organic analog foundation with a smooth 15 ms anti-click ON/OFF envelope:
 1. Toggle **DRONE 1** and **DRONE 2** on in the deck header.
-2. Rather than hunting for resonant intervals with a rotary knob, use the four **Dieter Rams Quick-Snap** buttons:
-   - **`SUB BASS`**: 32.7 Hz / 65.4 Hz ($C_1 / C_2$) deep sub foundation with 15 Hz highpass filtering and stereo monofication.
-   - **`DEEP TONIC`**: 130.8 Hz ($C_3$) warm baseline.
-   - **`PERFECT 5TH`**: 196.0 Hz ($G_3$) pure harmonic 3:2 reinforcement.
+2. Rather than hunting for resonant intervals with a rotary knob, use the **Dieter Rams Quick-Snap** buttons:
+   - **`SUB BASS`**: 32.7 Hz / 65.4 Hz (pitches $C_1 / C_2$) deep sub foundation with 15 Hz highpass filtering and stereo monofication.
+   - **`DEEP TONIC`**: 65.4 Hz / 130.8 Hz (pitches $C_2 / C_3$) warm baseline.
+   - **`PERFECT 5TH`**: Pure harmonic 3:2 ratio reinforcement.
    - **`BEATING UNISON`**: $\pm 0.35\text{ Hz}$ subtle acoustic chorusing and phase pulsation.
-3. **Sub-Hertz Beating & Detuning:** Fine-tune the beating offset knob (0.00 to 5.00 Hz) and detune dial ($\pm 35\text{ cents}$) to sculpt slow, hypnotic acoustic interference patterns.
+3. **Sub-Hertz Beating & Detuning:** Fine-tune the beating offset knob (`0.00` to `5.00 Hz`) and detune dial across $\pm 35\text{ cents}$ to sculpt slow, hypnotic acoustic interference patterns.
 4. **`MIDI TRACK` Mode:** When engaged, Drone 1 tracks piano chord roots with smooth 40 ms portamento, while Drone 2 tracks the harmonic ratio. When all keys and pedals are released, a 200 ms anti-pop exponential release envelope silences the drones cleanly.
 
 ---
@@ -73,21 +73,21 @@ The twin continuous drone oscillators provide an organic analog foundation:
 ### Poisson Point-Process Generative Rain
 Turn the **`GEN SPEED`** dial clockwise to activate the Harold Budd Poisson point-process generative engine. Notes drop like gentle rain with organic, non-repeating temporal spacing governed by an exponential inter-arrival distribution. All generative notes are strictly quantized to the active harmonic mode and velocity-scaled for subtle humanization.
 
-### Calibrated Spacebar Freeze & Status Synchronization (v1.3.8 & v1.3.9)
+### Calibrated Spacebar Freeze & Status Synchronization (v1.5.0)
 - **Engaging Freeze:** Tap **`SPACEBAR`** or click the UI **FREEZE** button at any moment to latch the shimmer reverberation tank into infinite sustain.
-- **Status Text Sync:** The UI updates in real time to display `FREEZE ACTIVE`, synchronized bidirectionally across Web Audio and C++ DSP.
-- **Endless Ambient Bed:** The freeze recirculation loop maintains continuous audio pads with 75 Hz sub-bass roll-off and soft saturation ($\le 0.88$), preventing runaway buildup or trapped sub-bass resonance.
-- **Clean Clickless Release:** Tap **`SPACEBAR`** again to disengage freeze. The recirculating buffer smoothly slews to zero (`freezeFb -> 0.0f` ~0.05s, `freezeWet -> 0.0f` ~0.08s, `freezeInGain -> 1.0f` ~0.08s), fading naturally to silence within 200 ms without clicks or DC thumps.
+- **Status Text Sync:** The UI updates in real time to display `FREEZE ACTIVE`, synchronized bidirectionally across Web Audio, Native JUCE UI, and C++ DSP.
+- **Endless Ambient Bed:** The freeze recirculation loop maintains continuous audio pads with 75 Hz sub-bass roll-off and soft saturation bounded by $\le 0.88$, preventing runaway buildup or trapped sub-bass resonance.
+- **Clean Clickless Release:** Tap **`SPACEBAR`** again to disengage freeze. The recirculating buffer smoothly slews to zero (`freezeFb -> 0.0f` ~0.05 s, `freezeWet -> 0.0f` ~0.08 s, `freezeInGain -> 1.0f` ~0.08 s), fading naturally to silence within 200 ms without clicks or DC thumps.
 - **Panic & Emergency Silence:** Press **`Esc`** or trigger panic to release all notes and quench the freeze recirculation loop instantly.
 
 ---
 
 ## 6. Curated Factory Presets
 
-Use the **PRESET** dropdown in the top toolbar to instantly morph the instrument between curated soundscapes:
-- **HAROLD BUDD · PAVILION:** Intimate felt piano with soft una corda damping, acoustic hammer transient punch, warm wooden soundboard resonance, subtle tape wow, and floating celestial shimmer.
-- **ENO · MUSIC FOR AIRPORTS:** Hypnotic sub-bass & beating-unison twin drones, slow Poisson generative rain, and lush octave-up shimmer reverb bloom (tap `SPACEBAR` when a chord blooms to freeze it infinitely).
-- **VANGELIS · CS-80 BRASS:** Rich dual-oscillator detuned brass timbre, fast chord strumming, warm ladder filter resonance, and expansive stereophonic tape delay.
-- **CALIBRATED DEFAULT:** The balanced, canonical Dieter Rams baseline configuration.
+Use the **PRESET** dropdown in the top toolbar (or your DAW's native VST3/AU program selector) to instantly morph the instrument between curated soundscapes:
+- **0 · CALIBRATED DEFAULT:** The balanced, canonical Dieter Rams baseline configuration.
+- **1 · HAROLD BUDD · PAVILION:** Intimate felt piano with soft una corda damping, acoustic hammer transient punch, warm wooden soundboard resonance, subtle tape wow, and floating celestial shimmer.
+- **2 · VANGELIS · CS-80 BRASS:** Rich dual-oscillator detuned brass timbre, fast chord strumming, warm ladder filter resonance, and expansive stereophonic tape delay.
+- **3 · ENO · MUSIC FOR AIRPORTS:** Hypnotic sub-bass & beating-unison twin drones, slow Poisson generative rain, and lush octave-up shimmer reverb bloom (tap `SPACEBAR` when a chord blooms to freeze it infinitely).
 
 *(Musicians can also save, export, and load unlimited custom JSON patches at any time via the **EXPORT** and **LOAD** buttons).*

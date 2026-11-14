@@ -5,21 +5,21 @@
 
 Welcome to the official **BRAUN AS 42** documentation and knowledge base.
 
-The AS 42 is an authentic Dieter Rams functionalist digital-analog ambient instrument and microtonal drone synthesizer. Inspired by **Harold Budd**, **Brian Eno**, and the **Elta Solar 42n**, the instrument merges physically-modeled felt piano acoustics, dual-oscillator microtonal drones, Poisson point-process generative clouds, and vintage tape delay with celestial shimmer reverb.
+The AS 42 is a Dieter Rams functionalist digital-analog ambient instrument and microtonal drone synthesizer. Inspired by **Harold Budd**, **Brian Eno**, and the **Elta Solar 42n**, the instrument merges physically-modeled 24-voice felt piano acoustics, dual-oscillator microtonal drones, Poisson point-process generative clouds, and vintage tape delay with celestial shimmer reverb.
 
 The instrument runs 100% client-side via the **[Live Web Audio Showcase](https://sneed-and-feed.github.io/)** (Safari, Chrome, Edge, Firefox, iOS, and Android) and ships as native **Audio Unit (AUv2)**, **VST3**, and **Standalone** desktop applications for macOS, Windows, and Linux.
 
 ---
 
-## Precompiled Releases & Distribution (Current: v1.3.9)
+## Precompiled Releases & Distribution (Current: v1.5.0)
 
 | Platform | Format | Release Package | Status |
 | :--- | :--- | :--- | :--- |
 | **Web Browser** | Web Audio & Web MIDI | [🌐 Live Web Showcase](https://sneed-and-feed.github.io/) | Zero-install, 100% client-side |
-| **Windows x64** | VST3 & Standalone (.exe) | [💾 BRAUN_AS42-v1.3.9-Windows-x64.zip](https://raw.githubusercontent.com/sneed-and-feed/sneed-and-feed.github.io/main/releases/BRAUN_AS42-v1.3.9-Windows-x64.zip) | Precompiled v1.3.9 Release |
-| **Windows x64** | VST3 Plugin Only | [💾 BRAUN_AS42-v1.3.9-VST3-Windows-x64.zip](https://raw.githubusercontent.com/sneed-and-feed/sneed-and-feed.github.io/main/releases/BRAUN_AS42-v1.3.9-VST3-Windows-x64.zip) | Standalone VST3 bundle |
-| **macOS Universal** | AUv2, VST3, Standalone | [💾 BRAUN_AS42-v1.3.6-macOS-Universal.zip](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.3.6/BRAUN_AS42-v1.3.6-macOS-Universal.zip) | Apple Silicon (M1–M4) & Intel x86_64 |
-| **Linux** | VST3 & Standalone | [CMake Build Guide](Compiling-from-Source) | WebKitGTK & ALSA/JACK/PipeWire |
+| **Windows x64** | VST3 & Standalone (.exe) | [💾 BRAUN_AS42-v1.5.0-Windows-x64.zip](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.0/BRAUN_AS42-v1.5.0-Windows-x64.zip) | Precompiled v1.5.0 Release |
+| **Windows x64** | VST3 Plugin Only | [💾 BRAUN_AS42-v1.5.0-VST3-Windows-x64.zip](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.0/BRAUN_AS42-v1.5.0-VST3-Windows-x64.zip) | Standalone VST3 bundle |
+| **macOS Universal** | AUv2, VST3, Standalone | [💾 BRAUN_AS42-v1.5.0-macOS-Universal.zip](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.0/BRAUN_AS42-v1.5.0-macOS-Universal.zip) | Apple Silicon (M1–M4) & Intel x86_64 |
+| **Linux** | VST3 & Standalone | [CMake Build Guide](Compiling-from-Source) | Native JUCE GUI & ALSA/JACK/PipeWire |
 
 ---
 
@@ -27,11 +27,11 @@ The instrument runs 100% client-side via the **[Live Web Audio Showcase](https:/
 
 | Document | Description |
 | :--- | :--- |
-| **[Performance & Playing Guide](Performance-and-Playing-Guide)** | How to play chimes, trigger Harold Budd chord clusters, shape microtonal drones, engage generative rain, and latch freeze. |
+| **[Performance & Playing Guide](Performance-and-Playing-Guide)** | How to play chimes, trigger 12 Harold Budd / Vangelis chord clusters, shape microtonal drones, engage generative rain, and latch freeze. |
 | **[DAW & Hardware MIDI Setup](DAW-and-Hardware-MIDI-Setup)** | Connecting USB/Bluetooth MIDI controllers, mapping sustain pedals, host context menu parity, and DAW setup across all 38 APVTS parameters. |
 | **[APVTS Parameter Reference](APVTS-Parameter-Reference)** | Comprehensive reference table of all 38 automatable APVTS parameters across Felt Piano, Drones, Tape Delay, Shimmer, and Master. |
 | **[Synthesis Engine & Acoustics](Synthesis-Engine-and-Acoustics)** | Deep dive into felt piano physical modeling, spruce soundboard modal filter (~135 Hz), drone wavefolding, and freeze recirculation. |
-| **[Compiling from Source](Compiling-from-Source)** | Multi-platform CMake build guide for Windows (WebView2), macOS (Universal AU/VST3), Linux (WebKitGTK), and the 529-test verification suite. |
+| **[Compiling from Source](Compiling-from-Source)** | Multi-platform CMake build guide for Windows (WebView2), macOS (Universal AU/VST3), Linux, and the 589-test verification suite. |
 
 ---
 
@@ -58,62 +58,47 @@ The instrument runs 100% client-side via the **[Live Web Audio Showcase](https:/
                              │ • Sympathetic Bloom        │
                                                           ├──> [Tape Delay] ──> [Shimmer Reverb] ──> [Master Limiter] ──> Out
   [Twin Drone Oscillators] > [Ladder Filter & Wavefolder] ┘      │ 3:2 Ratio        │ 8-Line FDN Tank   │ Soft-Knee
-    • Drone 1 (Tonic/Sub)    • Polynomial Drive                  │ Wow & Flutter    │ +12st Shimmer     │ Transparent 0dBFS
+    • Drone 1 (Tonic/Sub)    • Transcendental Fold               │ Wow & Flutter    │ +12st Shimmer     │ Transparent 0dBFS
     • Drone 2 (Harmony)      • Sub-Hertz Beating (0-5 Hz)        │ 75Hz HPF/3.6kHz  │ Freeze Recirc.    │
-    • Quick-Snap Tuning      • Monofied Sub-Bass Ceilings        └──────────────────┴───────────────────┘
+    • Quick-Snap Tuning      • 15ms De-Click Active Gate         └──────────────────┴───────────────────┘
 ```
 
 ### 1. Serene Harmonic Chime Strip
 Single-row computer keyboard keys (`A` through `'`) or touch/mouse glissandi map to 11 harmonic modal scale degrees across octaves 3–5 (with `Z, X, C, V` voicing deep bass chimes). Because every note is dynamically quantized to the active modal scale, **there are zero discordant notes**—every combination produces resonant, consonant ambient melody.
 
 ### 2. Harold Budd Chord Clusters & 4-Way Strum Switch
-Keys `1` through `=` voice 12 curated harmonic chord clusters (including *Pavilion Sus*, *Plateaux Maj9*, *Ethereal 11th*, and *Lydian Cascade*). The 4-position `STRUM` hardware switch (`SLOW` 120ms, `MED` 50ms, `FAST` 20ms, `INSTANT` 0ms) shapes voice articulation over ambient beds.
+Keys `1` through `=` voice 12 curated harmonic chord clusters (including *Pavilion Suspended*, *Plateaux Major 9*, *Ethereal 11th*, *Lydian Cascade*, *Blade Runner*, and *Tears in Rain*). The 4-position `STRUM` hardware switch (`SLOW` 120 ms, `MED` 50 ms, `FAST` 20 ms, `INSTANT` 0 ms) shapes voice articulation over ambient beds.
 
 ### 3. Twin Microtonal Drones & Dieter Rams Quick-Snap Tuning
-Two continuous drone oscillators provide an organic, hypnotic foundation. Dedicated Quick-Snap buttons (`SUB BASS`, `DEEP TONIC`, `PERFECT 5TH`, `BEATING UNISON`) lock into resonant harmonic intervals instantly without pitch hunting. With `MIDI TRACK` engaged, drones track piano chord roots automatically with smooth 40ms portamento and 200ms anti-pop exponential release gating.
+Two continuous drone oscillators provide an organic, hypnotic foundation. Dedicated Quick-Snap buttons (`SUB BASS`, `DEEP TONIC`, `PERFECT 5TH`, `BEATING UNISON`) lock into resonant harmonic intervals instantly without pitch hunting. With `MIDI TRACK` engaged, drones track piano chord roots automatically with smooth 40 ms portamento and 200 ms anti-pop exponential release gating.
 
 ### 4. Brian Eno Generative Rain & Spacebar Freeze
 The Harold Budd Poisson point-process engine drops gentle ambient notes with continuously varying intervals, filtered through vintage tape delay with tape wow/flutter and lush octave-up shimmer reverb. Tapping `SPACEBAR` locks the reverb into **Infinite Freeze**, suspending the ambient cloud while you improvise solo chime melodies over top.
 
 ---
 
-## Release Milestones & Architecture Evolution (v1.3.4 – v1.3.9)
+## Release Milestones & Architecture Evolution (v1.3.4 – v1.5.0)
 
-### v1.3.9: Freeze Recirculation Engine Restoration & Release Binaries
-- **Buffer Recirculation Restoration:** Eliminated a fatal delay buffer zeroing bug (`std::fill` on index 0 wrap in `ShimmerReverbDsp.h`) that wiped the circular freeze memory every ~0.387s / 0.491s, restoring rich, unbroken ambient sustain in Standalone and VST3 formats.
-- **Continuous Rolling Recording:** Ensured freeze delay lines continuously record incoming audio with unity gain (`freezeInGain = 1.0f`) while disengaged, eliminating latency upon latching.
-- **Calibrated Freeze Sustain:** Configured `freezeFb` target to 0.988 with `freezeWet = 0.85` and ducked input `freezeInGain = 0.08` for endless ambient pad sustain bounded below 0 dBFS.
-- **Natural Clickless Unfreeze:** Slew-smoothed unfreeze transition (`freezeFb -> 0.0f` ~0.05s, `freezeWet -> 0.0f` ~0.08s, `freezeInGain -> 1.0f` ~0.08s) decaying cleanly to silence within 200 ms.
-- **UI Toggle Synchronization:** Synchronized freeze status text and toggle state across both Web UI and C++ DSP.
+### v1.5.0: Standalone Silent Cold-Boot Guard, Click-Free Drone Gate & Ultra-SR FDN Scaling
+- **Standalone Silent Cold-Boot Guard:** Resolved Windows/Desktop Standalone auto-sounding bug where closing `BRAUN_AS42.exe` with active drones or freeze caused `StandalonePluginHolder` state reload to trigger Power Auto-Wake on the next cold launch. Standalone cold boot now preserves all 38 user parameter calibrations while strictly disarming Drone 1, Drone 2, Shimmer Freeze, and Standby power; VST3/AU DAW sessions continue to recall active drones and power faithfully.
+- **15 ms Click-Free Drone Gate & Multi-Steal Hygiene:** Added `OnePoleSmoother` active-gate ramping on Drone 1/2 ON/OFF transitions, pre-aligned inactive drone smoothers, preserved `mStealFreq` across mid-steal re-triggers in `FeltPianoVoice`, cleared per-voice biquads at zero-gain steal troughs, and eliminated the CC 1 mod-wheel discontinuity.
+- **Ultra-High Sample Rate FDN & Lifecycle Hardening:** Dynamically scaled power-of-two FDN capacity for 192 kHz / 384 kHz+ hosts, added dynamic `getTailLengthSeconds()`, hardened `WebResourceManager` against path traversal, and certified **589 core automated tests** (516 JS + 73 C++ across 4 suites).
 
-### v1.3.8: Sub-Bass Freeze Trapped Energy Resolution
-- **Sub-Bass Roll-off:** Integrated dedicated 75 Hz 2-pole Butterworth highpass filtering on freeze input and cross-coupled recirculation lines, preventing trapped standing waves when freezing deep sub-bass drones (C1 ~32.7 Hz / C2 ~65.4 Hz).
-- **Soft Limiting:** Added a smooth C1 soft limiter bounding maximum recirculating energy to $\le 0.88$.
-- **Panic Integration:** Linked freeze quenching directly to `releaseAllNotes()` and `panic()`.
+### v1.4.0 – v1.4.3: RB-26 Shimmer Modernization, Transcendental Caching & Native Presets
+- **RB-26 Shimmer Reverb Modernization:** Golden-ratio `TailModulator`, dual true-stereo Hann-windowed pitch shifters with 4-point Hermite interpolation, and transient bloom ducking keeping attack pitch drift below $3.1\text{ cents}$.
+- **Real-Time CPU Optimizations & Native Programs:** Eliminated >330,000 per-second redundant transcendental calls across Shimmer Freeze and Solar Drone voices, added balanced mono bus downmixing, and implemented all 4 native JUCE factory programs with bidirectional discrete WebView2 sync.
 
-### v1.3.7: Rotary Knob Protection & Windows Native Transition
-- **Knob Drag NaN Guard:** Restored `startAngle = -140` in UI knob constructor, preventing angle range NaN evaluation and restoring smooth arc rendering and drag mechanics across all parameters.
-- **Non-Destructive Native Mode Transition:** Retained `webComponent` in the component hierarchy with collapsed bounds and hidden visibility, eliminating destructive Win32 window manipulations and preventing host window corruption.
-- **Master Verification Suite:** Unified 523 tests across Node.js and CTest DSP suites.
+### v1.3.8 – v1.3.9: Calibrated Freeze Recirculation & Sub-Bass Protection
+- **Continuous Freeze Recording & Smooth Unfreeze:** Restored continuous rolling freeze buffers (`387 ms` L / `491 ms` R) with `freezeFb = 0.988`, 75 Hz sub-bass roll-off, C1 soft limiting bounded by $\le 0.88$, and 200 ms click-free unfreeze release.
 
-### v1.3.6: Native UI Occlusion Fix & DAW Host Context Menu Parity
-- **HWND Occlusion Elimination:** Corrected window detachment ordering and style flags, eliminating black-screen glitches when toggling between Web and Native UI modes.
-- **Host Context Menu (`showNativeMenu`):** Right-clicking rotary controls queries the host DAW via `getHostContext()->getContextMenuForParameter()`, presenting native automation lane creation, MIDI learn, and modulation assign menus in Reaper, Ableton Live, FL Studio, and Cubase.
-
-### v1.3.5: WebView2 Component Lifecycle & Automation Parity
-- **Hierarchy Management:** Replaced raw Win32 HWND manipulation with clean JUCE component hierarchy calls.
-- **Bidirectional Automation:** Integrated native DAW parameter context menus alongside Dieter Rams exact numeric entry.
-
-### v1.3.4: Sub-Bass Stabilization & Voice-Stealing Architecture
-- **Sub-Bass Stabilization:** 6-pillar pipeline featuring 15 Hz DC highpass, stereo monofication, Butterworth damping ($Q = 0.7071$), 140 Hz lowpass ceiling, and monotonic soft-knee saturation with +4.6 dB gain trim.
-- **Predictable Voice Stealing:** 4-tier hierarchical allocation lifecycle (`Inactive` -> `Released` -> `Pedal-Latched` -> `Physically Held`) with `OldestNoteFirst` policy.
-- **Compiler Optimizations:** Strict compiler parity with `/O2 /fp:precise /arch:AVX2` on MSVC and `-O3` on Clang/GCC.
-- **Preset Preservation:** "RESET ALL" preserves the currently active preset patch coordinates instead of forcing factory default.
+### v1.3.4 – v1.3.7: Sub-Bass Stabilization, Predictable Voice Stealing & Host Context Menus
+- **6-Pillar Sub-Bass Stabilization:** 15 Hz DC highpass, stereo monofication, Butterworth damping ($Q = 0.7071$), 140 Hz lowpass ceiling, soft-knee saturation (+4.6 dB trim), and 25 ms Hann crossfade dips.
+- **DAW Host Context Menu Parity (`showNativeMenu`) & Dual Native/Web GUI:** Full right-click host automation lane and MIDI-learn menus alongside non-destructive WebView2 / Native JUCE mode switching.
 
 ---
 
-## Sibling Relationship to BRAUN RB-26
+## Legal Homage & Sibling Workstation
 
-The AS 42 is the direct package-deal sibling to the **[BRAUN RB-26 Master Studio Reverberator](https://github.com/sneed-and-feed/braun_rb-26)** ([Releases](https://github.com/sneed-and-feed/braun_rb-26/releases)). Both instruments share Dieter Rams industrial design principles, DIN 1451 Mittelschrift typography, and real-time C++20 DSP engines.
+> **Legal Homage Notice:** Not affiliated with Braun GmbH. Dieter Rams inspired design homage. Published by Sneed's Feed & Seed Ltd.
 
-The recently updated **BRAUN RB-26 (v1.4.4)** introduces the dedicated **Pitch Booster** knob, calibrated freeze decay release, quench unfreeze pitch loop, and synchronized UI toggle state. Together, the AS 42 synthesizer and RB-26 reverberator form a complete functionalist ambient workstation.
+The AS 42 is the companion instrument to the **[BRAUN RB-26 Master Studio Reverberator](https://github.com/sneed-and-feed/braun_rb-26)**, forming a cohesive functionalist ambient synthesis and spatialization workstation.
