@@ -81,11 +81,11 @@ cmake --build build --config Release --parallel
 
 ---
 
-## 4. Comprehensive Verification Suite (589 Core Tests + 64 Probes)
+## 4. Comprehensive Verification Suite (592 Core Tests + 64 Probes)
 
 The AS 42 maintains a two-tier verification suite covering the client-side Web Audio synthesis architecture, embedded asset integrity, and the real-time C++20 DSP & JUCE `AudioProcessor` lifecycle.
 
-### Tier 1: JavaScript Master Verification Runner (580 Assertions)
+### Tier 1: JavaScript Master Verification Runner (583 Assertions)
 Run the master verification runner:
 
 ```bash
@@ -98,7 +98,7 @@ node tests/verify.mjs
 2. **Web Assets & APVTS Roundtrip (`test/web-assets-and-mime-stress.mjs`):**
    - 48 tests verifying SHA-256 asset integrity inside `build/web_assets.zip`, MIME type resolution, and echo-free bidirectional APVTS parameter roundtrips.
 3. **Core DSP, UI & Web MIDI Test Suite (`npm test`):**
-   - **516 tests across 111 test suites** running on Node.js's native test runner, including `standalone-startup-drone-guard.test.js` and `sub-bass-freeze-safeguard.test.js` validating 75 Hz sub-bass roll-off, soft limiting bounded by $\le 0.88$, clickless unfreeze slew (< 200 ms), and emergency panic flush.
+   - **519 tests across 111 test suites** running on Node.js's native test runner, including `standalone-startup-drone-guard.test.js` and `sub-bass-freeze-safeguard.test.js` validating 75 Hz sub-bass roll-off, soft limiting bounded by $\le 0.88$, clickless unfreeze slew (< 200 ms), and emergency panic flush.
 
 ### Tier 2: Native C++20 DSP & Lifecycle CTest Suite (73 Assertions across 4 Suites)
 Execute all compiled C++ test executables via CTest:

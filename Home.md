@@ -31,7 +31,7 @@ The instrument runs 100% client-side via the **[Live Web Audio Showcase](https:/
 | **[DAW & Hardware MIDI Setup](DAW-and-Hardware-MIDI-Setup)** | Connecting USB/Bluetooth MIDI controllers, mapping sustain pedals, host context menu parity, and DAW setup across all 38 APVTS parameters. |
 | **[APVTS Parameter Reference](APVTS-Parameter-Reference)** | Comprehensive reference table of all 38 automatable APVTS parameters across Felt Piano, Drones, Tape Delay, Shimmer, and Master. |
 | **[Synthesis Engine & Acoustics](Synthesis-Engine-and-Acoustics)** | Deep dive into felt piano physical modeling, spruce soundboard modal filter (~135 Hz), drone wavefolding, and freeze recirculation. |
-| **[Compiling from Source](Compiling-from-Source)** | Multi-platform CMake build guide for Windows (WebView2), macOS (Universal AU/VST3), Linux, and the 589-test verification suite. |
+| **[Compiling from Source](Compiling-from-Source)** | Multi-platform CMake build guide for Windows (WebView2), macOS (Universal AU/VST3), Linux, and the 592-test verification suite. |
 
 ---
 
@@ -82,7 +82,7 @@ The Harold Budd Poisson point-process engine drops gentle ambient notes with con
 ### v1.5.0: Standalone Silent Cold-Boot Guard, Click-Free Drone Gate & Ultra-SR FDN Scaling
 - **Standalone Silent Cold-Boot Guard:** Resolved Windows/Desktop Standalone auto-sounding bug where closing `BRAUN_AS42.exe` with active drones or freeze caused `StandalonePluginHolder` state reload to trigger Power Auto-Wake on the next cold launch. Standalone cold boot now preserves all 38 user parameter calibrations while strictly disarming Drone 1, Drone 2, Shimmer Freeze, and Standby power; VST3/AU DAW sessions continue to recall active drones and power faithfully.
 - **15 ms Click-Free Drone Gate & Multi-Steal Hygiene:** Added `OnePoleSmoother` active-gate ramping on Drone 1/2 ON/OFF transitions, pre-aligned inactive drone smoothers, preserved `mStealFreq` across mid-steal re-triggers in `FeltPianoVoice`, cleared per-voice biquads at zero-gain steal troughs, and eliminated the CC 1 mod-wheel discontinuity.
-- **Ultra-High Sample Rate FDN & Lifecycle Hardening:** Dynamically scaled power-of-two FDN capacity for 192 kHz / 384 kHz+ hosts, added dynamic `getTailLengthSeconds()`, hardened `WebResourceManager` against path traversal, and certified **589 core automated tests** (516 JS + 73 C++ across 4 suites).
+- **Ultra-High Sample Rate FDN & Lifecycle Hardening:** Dynamically scaled power-of-two FDN capacity for 192 kHz / 384 kHz+ hosts, added dynamic `getTailLengthSeconds()`, hardened `WebResourceManager` against path traversal, and certified **592 core automated tests** (519 JS + 73 C++ across 4 suites).
 
 ### v1.4.0 – v1.4.3: RB-26 Shimmer Modernization, Transcendental Caching & Native Presets
 - **RB-26 Shimmer Reverb Modernization:** Golden-ratio `TailModulator`, dual true-stereo Hann-windowed pitch shifters with 4-point Hermite interpolation, and transient bloom ducking keeping attack pitch drift below $3.1\text{ cents}$.
