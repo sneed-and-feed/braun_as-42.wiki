@@ -82,7 +82,7 @@ The AS 42 exposes **38 automatable APVTS parameters** to host DAWs for sample-ac
 | Parameter ID | Parameter Name | Range | Default | Type | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `drone1_volume` | Drone 1 Volume | 0.00 – 1.00 | 0.55 | Float | Output level of tonic microtonal drone bed |
-| `drone1_pitch` | Drone 1 Pitch | 20.0 – 400.0 Hz | 65.41 Hz (C2) | Float | Base oscillation frequency |
+| `drone1_pitch` | Drone 1 Pitch | 20.0 – 1000.0 Hz | 65.41 Hz (C2) | Float | Base oscillation frequency |
 | `drone1_fold` | Drone 1 Wavefold | 0.0 – 100.0 % | 45.0 % | Float | West-Coast folding saturation drive & depth |
 | `drone1_cutoff` | Drone 1 Cutoff | 50 – 8000 Hz | 650.0 Hz | Float | 4-pole 24 dB/octave lowpass ladder filter cutoff |
 | `drone1_resonance` | Drone 1 Resonance | 0.5 – 10.0 | 3.5 | Float | Ladder filter resonant peak intensity |
@@ -98,7 +98,7 @@ The AS 42 exposes **38 automatable APVTS parameters** to host DAWs for sample-ac
 | Parameter ID | Parameter Name | Range | Default | Type | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `drone2_volume` | Drone 2 Volume | 0.00 – 1.00 | 0.55 | Float | Output level of harmonic microtonal drone bed |
-| `drone2_pitch` | Drone 2 Pitch | 20.0 – 400.0 Hz | 98.00 Hz (G2) | Float | Harmonic companion frequency (default: Perfect 5th above C2) |
+| `drone2_pitch` | Drone 2 Pitch | 20.0 – 1000.0 Hz | 98.00 Hz (G2) | Float | Harmonic companion frequency (default: Perfect 5th above C2) |
 | `drone2_fold` | Drone 2 Wavefold | 0.0 – 100.0 % | 45.0 % | Float | West-Coast folding saturation drive & depth |
 | `drone2_cutoff` | Drone 2 Cutoff | 50 – 8000 Hz | 850.0 Hz | Float | 4-pole 24 dB/octave lowpass ladder filter cutoff |
 | `drone2_resonance` | Drone 2 Resonance | 0.5 – 10.0 | 3.5 | Float | Ladder filter resonant peak intensity |

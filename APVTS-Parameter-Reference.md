@@ -43,7 +43,7 @@ Drone 1 serves as the tonic foundation oscillator with stabilized sub-bass mode,
 | Parameter ID | Display Name | Value Range | Default | Skew / Step | Units | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `drone1_volume` | Drone 1 Volume | 0.00 – 1.00 | 0.55 | 0.01 | Linear | Output gain of tonic microtonal drone bed |
-| `drone1_pitch` | Drone 1 Pitch | 20.0 – 400.0 | 65.41 | 0.10 | Hz | Base fundamental frequency (default: C2) |
+| `drone1_pitch` | Drone 1 Pitch | 20.0 – 1000.0 | 65.41 | 0.01 | Hz | Base fundamental frequency (default: C2) |
 | `drone1_fold` | Drone 1 Wavefold | 0.0 – 100.0 | 45.0 | 0.10 | % | West-Coast folding saturation drive & depth |
 | `drone1_cutoff` | Drone 1 Cutoff | 50.0 – 8000.0 | 650.0 | Skew 0.35 | Hz | 4-pole 24 dB/octave resonant lowpass ladder filter cutoff |
 | `drone1_resonance` | Drone 1 Resonance | 0.5 – 10.0 | 3.5 | 0.10 | Linear | Ladder filter resonant peak intensity |
@@ -63,7 +63,7 @@ Drone 2 serves as the harmonic companion oscillator tuned relative to Drone 1.
 | Parameter ID | Display Name | Value Range | Default | Skew / Step | Units | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `drone2_volume` | Drone 2 Volume | 0.00 – 1.00 | 0.55 | 0.01 | Linear | Output gain of harmonic microtonal drone bed |
-| `drone2_pitch` | Drone 2 Pitch | 20.0 – 400.0 | 98.00 | 0.10 | Hz | Companion frequency (default: G2, Perfect 5th above C2) |
+| `drone2_pitch` | Drone 2 Pitch | 20.0 – 1000.0 | 98.00 | 0.01 | Hz | Companion frequency (default: G2, Perfect 5th above C2) |
 | `drone2_fold` | Drone 2 Wavefold | 0.0 – 100.0 | 45.0 | 0.10 | % | West-Coast folding saturation drive & depth |
 | `drone2_cutoff` | Drone 2 Cutoff | 50.0 – 8000.0 | 850.0 | Skew 0.35 | Hz | 4-pole 24 dB/octave resonant lowpass ladder filter cutoff |
 | `drone2_resonance` | Drone 2 Resonance | 0.5 – 10.0 | 3.5 | 0.10 | Linear | Ladder filter resonant peak intensity |
