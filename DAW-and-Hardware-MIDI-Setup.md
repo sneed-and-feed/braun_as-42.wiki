@@ -25,7 +25,7 @@ The web version of AS 42 includes native **Web MIDI API** integration:
 ## 2. DAW Installation & Formats
 
 ### Windows (x64)
-- **Precompiled Release Package:** Download `BRAUN_AS42-v1.5.0-Windows-x64.zip` from **[GitHub Releases](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.0/BRAUN_AS42-v1.5.0-Windows-x64.zip)** (or [VST3 Only Package](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.0/BRAUN_AS42-v1.5.0-VST3-Windows-x64.zip)).
+- **Precompiled Release Package:** Download `BRAUN_AS42-v1.5.1-Windows-x64.zip` from **[GitHub Releases](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.1/BRAUN_AS42-v1.5.1-Windows-x64.zip)** (or [VST3 Only Package](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.1/BRAUN_AS42-v1.5.1-VST3-Windows-x64.zip)).
 - **VST3 Installation Directory:** Extract `BRAUN_AS42.vst3` into:
   ```text
   C:\Program Files\Common Files\VST3\
@@ -33,7 +33,7 @@ The web version of AS 42 includes native **Web MIDI API** integration:
 - **Standalone Application:** Run `BRAUN_AS42.exe` directly for low-latency ASIO or WASAPI audio monitoring. On cold boot, `BRAUN_AS42.exe` restores your saved knob calibrations while starting safely in silent Standby with Drone 1, Drone 2, and Shimmer Freeze disarmed.
 
 ### macOS (Universal Apple Silicon & Intel)
-- **Precompiled Release Package:** Download `BRAUN_AS42-v1.5.0-macOS-Universal.zip` from **[GitHub Releases](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.0/BRAUN_AS42-v1.5.0-macOS-Universal.zip)**.
+- **Precompiled Release Package:** Download `BRAUN_AS42-v1.5.1-macOS-Universal.zip` from **[GitHub Releases](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.1/BRAUN_AS42-v1.5.1-macOS-Universal.zip)**.
 - **Audio Unit (AUv2):** Copy `BRAUN_AS42.component` into:
   ```text
   ~/Library/Audio/Plug-Ins/Components/

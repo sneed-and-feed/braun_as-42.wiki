@@ -1,6 +1,6 @@
 # Synthesis Engine & Acoustic Architecture
 
-The BRAUN AS 42 (v1.5.0) marries physical modeling of acoustic instruments with classic subtractive synthesis, microtonal drone acoustics, vintage magnetic tape modeling, and celestial feedback reverberation.
+The BRAUN AS 42 (v1.5.1) marries physical modeling of acoustic instruments with classic subtractive synthesis, microtonal drone acoustics, vintage magnetic tape modeling, and celestial feedback reverberation.
 
 ---
 
@@ -149,7 +149,7 @@ In ──> [Early Taps] ──> [Allpass Diffusers] ──> [8-Line FDN Tank (FW
 - **Reformed Hadamard Downmix:** Output summation uses complementary orthogonal weighting ($k_{\text{opp}} = \sqrt{2} - 1 \approx 0.4142$) to preserve mono compatibility (modal notch below $4.8\text{ dB}$) while retaining $> 63\%$ stereo decorrelation.
 - **True-Stereo Octave-Up Shimmer Loop:** Dual 1600 Hz bandpass filters ($Q = 0.85$) feed independent Hann-windowed 4-point Hermite pitch shifters (+12 semitones), soft-limited to `0.70` and recirculated into the FDN tank.
 
-### Calibrated Freeze Recirculation Architecture (v1.5.0)
+### Calibrated Freeze Recirculation Architecture (v1.5.1)
 Pressing `SPACEBAR` or toggling `shimmer_freeze` latches the reverb into infinite sustain:
 
 ```text

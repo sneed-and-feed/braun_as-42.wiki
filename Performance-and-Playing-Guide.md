@@ -73,7 +73,7 @@ The twin continuous drone oscillators provide an organic analog foundation with 
 ### Poisson Point-Process Generative Rain
 Turn the **`GEN SPEED`** dial clockwise to activate the Harold Budd Poisson point-process generative engine. Notes drop like gentle rain with organic, non-repeating temporal spacing governed by an exponential inter-arrival distribution. All generative notes are strictly quantized to the active harmonic mode and velocity-scaled for subtle humanization.
 
-### Calibrated Spacebar Freeze & Status Synchronization (v1.5.0)
+### Calibrated Spacebar Freeze & Status Synchronization (v1.5.1)
 - **Engaging Freeze:** Tap **`SPACEBAR`** or click the UI **FREEZE** button at any moment to latch the shimmer reverberation tank into infinite sustain.
 - **Status Text Sync:** The UI updates in real time to display `FREEZE ACTIVE`, synchronized bidirectionally across Web Audio, Native JUCE UI, and C++ DSP.
 - **Endless Ambient Bed:** The freeze recirculation loop maintains continuous audio pads with 75 Hz sub-bass roll-off and soft saturation bounded by $\le 0.88$, preventing runaway buildup or trapped sub-bass resonance.

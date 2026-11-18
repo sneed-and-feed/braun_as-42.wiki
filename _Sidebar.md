@@ -12,6 +12,6 @@
 ### External Links
 - **[Live Web Showcase](https://sneed-and-feed.github.io/)**
 - **[GitHub Repository](https://github.com/sneed-and-feed/braun_as-42)**
-- **[Releases & Downloads (v1.5.0)](https://github.com/sneed-and-feed/braun_as-42/releases)**
+- **[Releases & Downloads (v1.5.1)](https://github.com/sneed-and-feed/braun_as-42/releases)**
 - **[BRAUN RB-26 Reverberator](https://github.com/sneed-and-feed/braun_rb-26)**
 - **[Issue Tracker](https://github.com/sneed-and-feed/braun_as-42/issues)**

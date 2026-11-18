@@ -11,14 +11,14 @@ The instrument runs 100% client-side via the **[Live Web Audio Showcase](https:/
 
 ---
 
-## Precompiled Releases & Distribution (Current: v1.5.0)
+## Precompiled Releases & Distribution (Current: v1.5.1)
 
 | Platform | Format | Release Package | Status |
 | :--- | :--- | :--- | :--- |
 | **Web Browser** | Web Audio & Web MIDI | [🌐 Live Web Showcase](https://sneed-and-feed.github.io/) | Zero-install, 100% client-side |
-| **Windows x64** | VST3 & Standalone (.exe) | [💾 BRAUN_AS42-v1.5.0-Windows-x64.zip](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.0/BRAUN_AS42-v1.5.0-Windows-x64.zip) | Precompiled v1.5.0 Release |
-| **Windows x64** | VST3 Plugin Only | [💾 BRAUN_AS42-v1.5.0-VST3-Windows-x64.zip](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.0/BRAUN_AS42-v1.5.0-VST3-Windows-x64.zip) | Standalone VST3 bundle |
-| **macOS Universal** | AUv2, VST3, Standalone | [💾 BRAUN_AS42-v1.5.0-macOS-Universal.zip](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.0/BRAUN_AS42-v1.5.0-macOS-Universal.zip) | Apple Silicon (M1–M4) & Intel x86_64 |
+| **Windows x64** | VST3 & Standalone (.exe) | [💾 BRAUN_AS42-v1.5.1-Windows-x64.zip](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.1/BRAUN_AS42-v1.5.1-Windows-x64.zip) | Precompiled v1.5.1 Release |
+| **Windows x64** | VST3 Plugin Only | [💾 BRAUN_AS42-v1.5.1-VST3-Windows-x64.zip](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.1/BRAUN_AS42-v1.5.1-VST3-Windows-x64.zip) | Standalone VST3 bundle |
+| **macOS Universal** | AUv2, VST3, Standalone | [💾 BRAUN_AS42-v1.5.1-macOS-Universal.zip](https://github.com/sneed-and-feed/braun_as-42/releases/download/v1.5.1/BRAUN_AS42-v1.5.1-macOS-Universal.zip) | Apple Silicon (M1–M4) & Intel x86_64 |
 | **Linux** | VST3 & Standalone | [CMake Build Guide](Compiling-from-Source) | Native JUCE GUI & ALSA/JACK/PipeWire |
 
 ---
@@ -31,7 +31,7 @@ The instrument runs 100% client-side via the **[Live Web Audio Showcase](https:/
 | **[DAW & Hardware MIDI Setup](DAW-and-Hardware-MIDI-Setup)** | Connecting USB/Bluetooth MIDI controllers, mapping sustain pedals, host context menu parity, and DAW setup across all 38 APVTS parameters. |
 | **[APVTS Parameter Reference](APVTS-Parameter-Reference)** | Comprehensive reference table of all 38 automatable APVTS parameters across Felt Piano, Drones, Tape Delay, Shimmer, and Master. |
 | **[Synthesis Engine & Acoustics](Synthesis-Engine-and-Acoustics)** | Deep dive into felt piano physical modeling, spruce soundboard modal filter (~135 Hz), drone wavefolding, and freeze recirculation. |
-| **[Compiling from Source](Compiling-from-Source)** | Multi-platform CMake build guide for Windows (WebView2), macOS (Universal AU/VST3), Linux, and the 592-test verification suite. |
+| **[Compiling from Source](Compiling-from-Source)** | Multi-platform CMake build guide for Windows (WebView2), macOS (Universal AU/VST3), Linux, and the 600-test verification suite. |
 
 ---
 
@@ -77,7 +77,11 @@ The Harold Budd Poisson point-process engine drops gentle ambient notes with con
 
 ---
 
-## Release Milestones & Architecture Evolution (v1.3.4 – v1.5.0)
+## Release Milestones & Architecture Evolution (v1.3.4 – v1.5.1)
+
+### v1.5.1: Minimize/Reopen State Persistence, Click-Free Power-Off With Drones & Race-Free Tail Guard
+- **Minimize/Reopen & `UIExtendedState` Persistence:** Enabled `withKeepPageLoadedWhenBrowserIsHidden()` so minimizing/hiding the Standalone or VST3 window never unloads WebView2 to `about:blank`, guarded cold-DOM `applyPreset('DEFAULT', { emitToNative: false })`, persisted all 16 non-APVTS extended UI settings across editor reopen & DAW sessions, and wired `masterDrive` (`TAPE DRIVE`) to C++ `MasterLimiterDsp.tapeWarmth`.
+- **Click-Free 45 ms Hermite Power-Off With Active Drones:** Removed steady-state `drone1Active` / `drone2Active` power re-waking in `processBlock()`, added a 45 ms $C^1$ Hermite power-off ramp and 15 ms power-on ramp with deferred `dspEngine.reset()` at silence, held a 50 ms VST3/AU tail until fade completion, and certified **600 core automated tests** (522 JS + 78 C++ across 4 suites).
 
 ### v1.5.0: Standalone Silent Cold-Boot Guard, Click-Free Drone Gate & Ultra-SR FDN Scaling
 - **Standalone Silent Cold-Boot Guard:** Resolved Windows/Desktop Standalone auto-sounding bug where closing `BRAUN_AS42.exe` with active drones or freeze caused `StandalonePluginHolder` state reload to trigger Power Auto-Wake on the next cold launch. Standalone cold boot now preserves all 38 user parameter calibrations while strictly disarming Drone 1, Drone 2, Shimmer Freeze, and Standby power; VST3/AU DAW sessions continue to recall active drones and power faithfully.
